@@ -9,12 +9,28 @@ jobs:
 
     steps:
       - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
         with:
-          node-version: "18"
-      - name: update-liara
+          node-version: "18.x"
+          
+      - name: Install dependencies
+        run: npm ci
+          
+      - name: Build project (if needed)
+        run: npm run build
+          
+      - name: Install Liara CLI
+        run: npm i -g @liara/cli@latest
+          
+      - name: Deploy to Liara
         env:
           LIARA_TOKEN: ${{ secrets.LIARA_API_TOKEN }}
         run: |
-          npm i -g @liara/cli@9
-          liara deploy --app="arianirannia" --api-token="$LIARA_TOKEN" --no-app-logs --port=3000
+          liara deploy \
+            --app="arianirannia" \
+            --api-token="$LIARA_TOKEN" \
+            --no-app-logs \
+            --port=3000 \
+            --region=iran
