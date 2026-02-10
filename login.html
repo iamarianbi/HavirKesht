@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ورود به سیستم - هاویر کشت</title>
+  <link rel="stylesheet" href="login-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="login-container">
+    <!-- هدر -->
+    <div class="login-header">
+      <div class="logo">
+        <i class="fas fa-leaf"></i>
+        <h1>هاویر کشت</h1>
+      </div>
+      <p class="subtitle">سیستم مدیریت هوشمند کشاورزی</p>
+      <div class="header-decoration">
+        <div class="decoration-circle circle-1"></div>
+        <div class="decoration-circle circle-2"></div>
+        <div class="decoration-circle circle-3"></div>
+      </div>
+    </div>
+    
+    <!-- فرم لاگین -->
+    <div class="login-box">
+      <h2><i class="fas fa-sign-in-alt"></i> ورود به پنل مدیریت</h2>
+      
+      <form id="loginForm">
+        <div class="input-group">
+          <i class="fas fa-user input-icon"></i>
+          <input 
+            type="text" 
+            id="username" 
+            placeholder="نام کاربری" 
+            required 
+            autocomplete="username"
+          >
+          <div class="input-underline"></div>
+        </div>
+        
+        <div class="input-group">
+          <i class="fas fa-lock input-icon"></i>
+          <input 
+            type="password" 
+            id="password" 
+            placeholder="رمز عبور" 
+            required
+            autocomplete="current-password"
+          >
+          <div class="input-underline"></div>
+          <button type="button" class="toggle-password" id="togglePassword">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+        
+        <div class="remember-forgot">
+          <label class="checkbox-container">
+            <input type="checkbox" id="rememberMe">
+            <span class="checkmark"></span>
+            <span class="checkbox-label">مرا به خاطر بسپار</span>
+          </label>
+        </div>
+        
+        <button type="submit" id="loginBtn" class="login-btn">
+          <span class="btn-text">ورود به سیستم</span>
+          <i class="fas fa-sign-in-alt btn-icon"></i>
+        </button>
+      </form>
+      
+      <!-- پیام‌ها -->
+      <div class="message" id="message">
+        <i class="fas fa-info-circle message-icon"></i>
+        <span class="message-text">برای ورود، اطلاعات حساب خود را وارد کنید</span>
+      </div>
+      
+      <!-- ویژگی‌های سیستم -->
+      <div class="features">
+        <h4><i class="fas fa-star"></i> ویژگی‌های سیستم</h4>
+        <div class="features-grid">
+          <div class="feature">
+            <i class="fas fa-chart-line"></i>
+            <p>مدیریت هوشمند مزرعه</p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-water"></i>
+            <p>کنترل آبیاری خودکار</p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-cloud-sun"></i>
+            <p>پیش‌بینی هواشناسی</p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-clipboard-list"></i>
+            <p>گزارش‌گیری پیشرفته</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- لینک‌های کمکی -->
+      <div class="login-links">
+        <a href="#" id="forgotPassword">
+          <i class="fas fa-key"></i> فراموشی رمز عبور
+        </a>
+        <a href="#" id="supportLink">
+          <i class="fas fa-headset"></i> پشتیبانی
+        </a>
+        <a href="#" id="registerLink">
+          <i class="fas fa-user-plus"></i> ثبت‌نام
+        </a>
+      </div>
+    </div>
+    
+    <!-- فوتر -->
+    <div class="login-footer">
+      <p>© ۱۴۰۳ - سیستم مدیریت هاویر کشت - نسخه ۲.۰</p>
+      <p class="version">API: v1.0 | Status: <span class="status-indicator" id="apiStatus">در حال بررسی...</span></p>
+    </div>
+  </div>
+
+  <script src="login-script.js"></script>
+</body>
+</html>

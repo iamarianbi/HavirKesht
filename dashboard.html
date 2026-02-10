@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>هاویر کشت - داشبورد</title>
+    <link rel="stylesheet" href="dashboard-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* استایل‌های پایه */
+        :root {
+            /* تم روشن */
+            --primary-color: #2ecc71;
+            --primary-dark: #27ae60;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --warning-color: #f39c12;
+            --info-color: #9b59b6;
+            --success-color: #2ecc71;
+            
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-sidebar: #1a1a2e;
+            --bg-header: #ffffff;
+            --bg-card: #ffffff;
+            
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-light: #94a3b8;
+            --text-white: #ffffff;
+            
+            --border-color: #e2e8f0;
+            --border-light: #f1f5f9;
+            
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+            
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            
+            --transition: all 0.3s ease;
+            
+            --sidebar-width: 260px;
+            --header-height: 70px;
+        }
+        
+        .dark-theme {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-sidebar: #0f172a;
+            --bg-header: #1e293b;
+            --bg-card: #1e293b;
+            
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-light: #94a3b8;
+            
+            --border-color: #334155;
+            --border-light: #1e293b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: var(--transition);
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -12px;
+        }
+        
+        .col-1 { flex: 0 0 8.33%; max-width: 8.33%; }
+        .col-2 { flex: 0 0 16.66%; max-width: 16.66%; }
+        .col-3 { flex: 0 0 25%; max-width: 25%; }
+        .col-4 { flex: 0 0 33.33%; max-width: 33.33%; }
+        .col-5 { flex: 0 0 41.66%; max-width: 41.66%; }
+        .col-6 { flex: 0 0 50%; max-width: 50%; }
+        .col-7 { flex: 0 0 58.33%; max-width: 58.33%; }
+        .col-8 { flex: 0 0 66.66%; max-width: 66.66%; }
+        .col-9 { flex: 0 0 75%; max-width: 75%; }
+        .col-10 { flex: 0 0 83.33%; max-width: 83.33%; }
+        .col-11 { flex: 0 0 91.66%; max-width: 91.66%; }
+        .col-12 { flex: 0 0 100%; max-width: 100%; }
+        
+        .col-1, .col-2, .col-3, .col-4, .col-5, .col-6,
+        .col-7, .col-8, .col-9, .col-10, .col-11, .col-12 {
+            padding: 0 12px;
+        }
+        
+        .mt-1 { margin-top: 8px; }
+        .mt-2 { margin-top: 16px; }
+        .mt-3 { margin-top: 24px; }
+        .mt-4 { margin-top: 32px; }
+        .mt-5 { margin-top: 40px; }
+        
+        .mb-1 { margin-bottom: 8px; }
+        .mb-2 { margin-bottom: 16px; }
+        .mb-3 { margin-bottom: 24px; }
+        .mb-4 { margin-bottom: 32px; }
+        .mb-5 { margin-bottom: 40px; }
+        
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .text-left { text-align: left; }
+        .text-muted { color: var(--text-light); }
+        
+        .d-none { display: none !important; }
+        .d-flex { display: flex !important; }
+        .d-block { display: block !important; }
+        
+        .w-100 { width: 100%; }
+        .w-auto { width: auto; }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+            border-radius: 10px;
+        }
+        
+        .badge-primary {
+            background: rgba(46, 204, 113, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .badge-success {
+            background: rgba(46, 204, 113, 0.1);
+            color: var(--success-color);
+        }
+        
+        .badge-warning {
+            background: rgba(243, 156, 18, 0.1);
+            color: var(--warning-color);
+        }
+        
+        .badge-danger {
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--accent-color);
+        }
+        
+        .badge-info {
+            background: rgba(155, 89, 182, 0.1);
+            color: var(--info-color);
+        }
+        
+        /* Card */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+        
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+        
+        .card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+        
+        .card-body {
+            padding: 24px;
+        }
+        
+        /* Form Controls */
+        .form-control {
+            width: 100%;
+            padding: 10px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.1);
+        }
+        
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: left 0.75rem center;
+            background-size: 16px 12px;
+            padding-left: 2.5rem;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.2);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-outline-primary {
+            background: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-outline-primary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* Table */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .table th {
+            padding: 12px 16px;
+            text-align: right;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--border-color);
+            background: var(--border-light);
+        }
+        
+        .table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+        
+        .table tr:hover td {
+            background: var(--border-light);
+        }
+        
+        .table-responsive {
+            overflow-x: auto;
+        }
+        
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-dialog {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(-20px);
+            transition: var(--transition);
+        }
+        
+        .modal.show .modal-dialog {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .modal-close:hover {
+            background: var(--border-light);
+            color: var(--text-primary);
+        }
+        
+        .modal-body {
+            padding: 24px;
+        }
+        
+        .modal-footer {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            min-width: 300px;
+            padding: 16px 20px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 99999;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .toast-success {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        .toast-error {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .toast-warning {
+            background: var(--warning-color);
+            color: white;
+        }
+        
+        .toast-info {
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .toast-icon {
+            font-size: 1.2rem;
+        }
+        
+        .toast-message {
+            flex: 1;
+            font-size: 0.95rem;
+        }
+        
+        /* Loading */
+        .loading {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Additional Styles for Dashboard */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        
+        .farmer-details .row {
+            margin: 0 -10px;
+        }
+        
+        .farmer-details .row > div {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .farmer-details .row > div:last-child {
+            border-bottom: none;
+        }
+        
+        /* Search Input Styles */
+        .search-input {
+            position: relative;
+            width: 100%;
+        }
+        
+        .search-input i {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        .search-input input {
+            padding-right: 40px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="light-theme">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <h2>هاویر کشت</h2>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="nav-item active" data-page="dashboard">
+                    <a href="#">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>داشبورد</span>
+                    </a>
+                </li>
+                
+                <li class="nav-item with-submenu">
+                    <a href="#" class="submenu-toggle">
+                        <i class="fas fa-database"></i>
+                        <span>داده‌های اولیه</span>
+                        <i class="fas fa-chevron-left submenu-icon"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="#" data-page="province"><i class="fas fa-map-marker-alt"></i> استان‌ها</a></li>
+                        <li><a href="#" data-page="city"><i class="fas fa-city"></i> شهرستان‌ها</a></li>
+                        <li><a href="#" data-page="village"><i class="fas fa-home"></i> روستاها</a></li>
+                        <li><a href="#" data-page="farmer"><i class="fas fa-user-tie"></i> کشاورزان</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item with-submenu">
+                    <a href="#" class="submenu-toggle">
+                        <i class="fas fa-cog"></i>
+                        <span>تنظیمات</span>
+                        <i class="fas fa-chevron-left submenu-icon"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="#" data-page="users"><i class="fas fa-users-cog"></i> مدیریت کاربران</a></li>
+                        <li><a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> خروج از حساب</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <h4 id="userName">کاربر سیستم</h4>
+                    <p id="userRole">مدیر</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 id="pageTitle">داشبورد</h1>
+                <nav class="breadcrumb">
+                    <a href="#" data-page="dashboard">خانه</a>
+                    <i class="fas fa-chevron-left"></i>
+                    <span id="breadcrumbCurrent">داشبورد</span>
+                </nav>
+            </div>
+
+            <div class="header-right">
+                <div class="header-actions">
+                    <!-- Theme Toggle -->
+                    <button class="header-action-btn" id="themeToggle" title="تغییر تم">
+                        <i class="fas fa-moon"></i>
+                    </button>
+
+                    <!-- Notifications -->
+                    <div class="notification-dropdown">
+                        <button class="header-action-btn" id="notificationBtn" title="اعلان‌ها">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge badge-danger" id="notificationCount">3</span>
+                        </button>
+                        <div class="notification-menu">
+                            <div class="notification-header">
+                                <h4>اعلان‌ها</h4>
+                                <button class="mark-all-read">علامت‌گذاری همه به عنوان خوانده شده</button>
+                            </div>
+                            <div class="notification-list">
+                                <div class="notification-item unread">
+                                    <div class="notification-icon">
+                                        <i class="fas fa-user-check text-success"></i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <p>خوش آمدید! به سیستم هویر کشت</p>
+                                        <span class="notification-time">همین الان</span>
+                                    </div>
+                                </div>
+                                <div class="notification-item">
+                                    <div class="notification-icon">
+                                        <i class="fas fa-chart-line text-info"></i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <p>گزارش ماهانه آماده است</p>
+                                        <span class="notification-time">۲ ساعت پیش</span>
+                                    </div>
+                                </div>
+                                <div class="notification-item">
+                                    <div class="notification-icon">
+                                        <i class="fas fa-exclamation-triangle text-warning"></i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <p>۵ کشاورز جدید ثبت شدند</p>
+                                        <span class="notification-time">دیروز</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="notification-footer">
+                                <a href="#" class="view-all">مشاهده همه اعلان‌ها</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Profile -->
+                    <div class="profile-dropdown">
+                        <button class="profile-btn" id="profileBtn">
+                            <div class="profile-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span id="profileName">کاربر</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="profile-menu">
+                            <a href="#" class="profile-menu-item">
+                                <i class="fas fa-user"></i>
+                                پروفایل من
+                            </a>
+                            <a href="#" data-page="users" class="profile-menu-item">
+                                <i class="fas fa-cog"></i>
+                                تنظیمات حساب
+                            </a>
+                            <div class="profile-menu-divider"></div>
+                            <a href="#" class="profile-menu-item text-danger" id="logoutHeaderBtn">
+                                <i class="fas fa-sign-out-alt"></i>
+                                خروج
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <main class="dashboard-content" id="mainContent">
+            <!-- محتوای پویا اینجا لود می‌شود -->
+            <div class="loading-spinner-full" id="loadingSpinner">
+                <i class="fas fa-spinner fa-spin fa-3x"></i>
+                <p>در حال بارگذاری...</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>© ۲۰۲۴ سیستم مدیریت کشاورزی هویر کشت. تمامی حقوق محفوظ است.</p>
+                <p class="version">نسخه ۱.۰.۰</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal عمومی -->
+    <div class="modal" id="mainModal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">عنوان مودال</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                محتوای مودال
+            </div>
+            <div class="modal-footer" id="modalFooter">
+                <button class="btn btn-secondary" id="modalCancel">انصراف</button>
+                <button class="btn btn-primary" id="modalConfirm">تأیید</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <!-- Templates -->
+    <template id="dashboardTemplate">
+        <!-- Stats Cards -->
+        <div class="row">
+            <div class="col-3">
+                <div class="stats-card card-primary">
+                    <div class="stats-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3 id="totalFarmers">0</h3>
+                        <p>کشاورزان</p>
+                    </div>
+                    <div class="stats-trend">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>12%+</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-3">
+                <div class="stats-card card-success">
+                    <div class="stats-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3 id="totalProvinces">0</h3>
+                        <p>استان‌ها</p>
+                    </div>
+                    <div class="stats-trend">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>5%+</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-3">
+                <div class="stats-card card-warning">
+                    <div class="stats-icon">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3 id="totalCities">0</h3>
+                        <p>شهرستان‌ها</p>
+                    </div>
+                    <div class="stats-trend">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>8%+</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-3">
+                <div class="stats-card card-info">
+                    <div class="stats-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3 id="totalVillages">0</h3>
+                        <p>روستاها</p>
+                    </div>
+                    <div class="stats-trend">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>15%+</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts and Recent Activities -->
+        <div class="row mt-4">
+            <div class="col-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">گزارش ماهانه ثبت‌نام‌ها</h3>
+                        <select class="form-control form-select w-auto">
+                            <option>ماه جاری</option>
+                            <option>۳ ماه گذشته</option>
+                            <option>۶ ماه گذشته</option>
+                            <option>سال جاری</option>
+                        </select>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="registrationChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">آخرین فعالیت‌ها</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p>کشاورز جدید ثبت شد</p>
+                                    <span class="activity-time">۲ دقیقه پیش</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon info">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p>استان جدید اضافه شد</p>
+                                    <span class="activity-time">۱ ساعت پیش</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon warning">
+                                    <i class="fas fa-edit"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p>اطلاعات کشاورز به‌روزرسانی شد</p>
+                                    <span class="activity-time">۳ ساعت پیش</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon primary">
+                                    <i class="fas fa-city"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p>شهرستان جدید ثبت شد</p>
+                                    <span class="activity-time">۵ ساعت پیش</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon danger">
+                                    <i class="fas fa-trash-alt"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p>کاربر حذف شد</p>
+                                    <span class="activity-time">دیروز</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Farmers -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">آخرین کشاورزان ثبت‌شده</h3>
+                        <button class="btn btn-primary btn-sm" data-page="farmer">
+                            مشاهده همه
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table" id="recentFarmersTable">
+                                <thead>
+                                    <tr>
+                                        <th>نام کامل</th>
+                                        <th>کد ملی</th>
+                                        <th>نام پدر</th>
+                                        <th>شهرستان</th>
+                                        <th>تلفن</th>
+                                        <th>تاریخ ثبت</th>
+                                        <th>عملیات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentFarmersBody">
+                                    <!-- Data will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="provinceTemplate">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">مدیریت استان‌ها</h3>
+                        <button class="btn btn-primary" id="addProvinceBtn">
+                            <i class="fas fa-plus"></i>
+                            افزودن استان جدید
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <div class="search-input">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" class="form-control" id="provinceSearch" placeholder="جستجو استان...">
+                                </div>
+                            </div>
+                            <div class="col-6 text-left">
+                                <select class="form-control w-auto" id="provinceSort">
+                                    <option value="name">مرتب‌سازی بر اساس نام</option>
+                                    <option value="created_at">مرتب‌سازی بر اساس تاریخ</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ردیف</th>
+                                        <th>نام استان</th>
+                                        <th>تعداد شهرستان‌ها</th>
+                                        <th>تاریخ ایجاد</th>
+                                        <th>عملیات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="provinceTableBody">
+                                    <!-- داده‌های استان‌ها -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <nav class="pagination-container" id="provincePagination">
+                                    <!-- پاکت‌بندی -->
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="cityTemplate">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">مدیریت شهرستان‌ها</h3>
+                        <button class="btn btn-primary" id="addCityBtn">
+                            <i class="fas fa-plus"></i>
+                            افزودن شهرستان جدید
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-4">
+                            <div class="col-4">
+                                <select class="form-control" id="provinceFilter">
+                                    <option value="">همه استان‌ها</option>
+                                    <!-- استان‌ها لود می‌شوند -->
+                                </select>
+                            </div>
+                            <div class="col-4">
+                                <div class="search-input">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" class="form-control" id="citySearch" placeholder="جستجو شهرستان...">
+                                </div>
+                            </div>
+                            <div class="col-4 text-left">
+                                <select class="form-control w-auto" id="citySort">
+                                    <option value="name">مرتب‌سازی بر اساس نام</option>
+                                    <option value="province_name">مرتب‌سازی بر اساس استان</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ردیف</th>
+                                        <th>نام شهرستان</th>
+                                        <th>استان</th>
+                                        <th>تعداد روستاها</th>
+                                        <th>تاریخ ایجاد</th>
+                                        <th>عملیات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cityTableBody">
+                                    <!-- داده‌های شهرستان‌ها -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <nav class="pagination-container" id="cityPagination">
+                                    <!-- پاکت‌بندی -->
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="villageTemplate">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">مدیریت روستاها</h3>
+                        <button class="btn btn-primary" id="addVillageBtn">
+                            <i class="fas fa-plus"></i>
+                            افزودن روستای جدید
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-4">
+                            <div class="col-3">
+                                <select class="form-control" id="villageProvinceFilter">
+                                    <option value="">همه استان‌ها</option>
+                                    <!-- استان‌ها لود می‌شوند -->
+                                </select>
+                            </div>
+                            <div class="col-3">
+                                <select class="form-control" id="villageCityFilter">
+                                    <option value="">همه شهرستان‌ها</option>
+                                    <!-- شهرستان‌ها لود می‌شوند -->
+                                </select>
+                            </div>
+                            <div class="col-3">
+                                <div class="search-input">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" class="form-control" id="villageSearch" placeholder="جستجو روستا...">
+                                </div>
+                            </div>
+                            <div class="col-3 text-left">
+                                <select class="form-control w-auto" id="villageSort">
+                                    <option value="name">مرتب‌سازی بر اساس نام</option>
+                                    <option value="city_name">مرتب‌سازی بر اساس شهرستان</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ردیف</th>
+                                        <th>نام روستا</th>
+                                        <th>شهرستان</th>
+                                        <th>استان</th>
+                                        <th>تعداد کشاورزان</th>
+                                        <th>تاریخ ایجاد</th>
+                                        <th>عملیات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="villageTableBody">
+                                    <!-- داده‌های روستاها -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <nav class="pagination-container" id="villagePagination">
+                                    <!-- پاکت‌بندی -->
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="farmerTemplate">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">مدیریت کشاورزان</h3>
+                    <button class="btn btn-primary" id="addFarmerBtn">
+                        <i class="fas fa-plus"></i>
+                        افزودن کشاورز جدید
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-6">
+                            <div class="search-input">
+                                <i class="fas fa-search"></i>
+                                <input type="text" class="form-control" id="farmerSearch" placeholder="جستجو نام، کد ملی، نام پدر، آدرس یا شماره تلفن...">
+                            </div>
+                        </div>
+                        <div class="col-6 text-left">
+                            <select class="form-control w-auto" id="farmerSort">
+                                <option value="created_at">مرتب‌سازی بر اساس تاریخ</option>
+                                <option value="full_name">مرتب‌سازی بر اساس نام</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ردیف</th>
+                                    <th>نام و نام خانوادگی</th>
+                                    <th>کد ملی</th>
+                                    <th>نام پدر</th>
+                                    <th>شماره تلفن</th>
+                                    <th>شماره شبا اول</th>
+                                    <th>شماره شبا دوم</th>
+                                    <th>شماره کارت</th>
+                                    <th>آدرس</th>
+                                    <th>تاریخ ثبت</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="farmerTableBody">
+                                <!-- داده‌های کشاورزان -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <nav class="pagination-container" id="farmerPagination">
+                                <!-- پاکت‌بندی -->
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+    <template id="usersTemplate">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">مدیریت کاربران</h3>
+                    <button class="btn btn-primary" id="addUserBtn">
+                        <i class="fas fa-plus"></i>
+                        افزودن کاربر جدید
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-4">
+                            <select class="form-control" id="userRoleFilter">
+                                <option value="">همه نقش‌ها</option>
+                                <option value="admin">مدیر</option>
+                                <option value="user">کاربر عادی</option>
+                            </select>
+                        </div>
+                        <div class="col-4">
+                            <div class="search-input">
+                                <i class="fas fa-search"></i>
+                                <input type="text" class="form-control" id="userSearch" placeholder="جستجو نام کاربری، ایمیل...">
+                            </div>
+                        </div>
+                        <div class="col-4 text-left">
+                            <select class="form-control w-auto" id="userSort">
+                                <option value="username">مرتب‌سازی بر اساس نام کاربری</option>
+                                <option value="created_at">مرتب‌سازی بر اساس تاریخ</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ردیف</th>
+                                    <th>نام کاربری</th>
+                                    <th>نام کامل</th>
+                                    <th>ایمیل</th>
+                                    <th>شماره تلفن</th>
+                                    <th>نقش</th>
+                                    <th>وضعیت</th>
+                                    <th>تاریخ ایجاد</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="userTableBody">
+                                <!-- داده‌های کاربران -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <nav class="pagination-container" id="userPagination">
+                                <!-- پاکت‌بندی -->
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="dashboard-script.js"></script>
+</body>
+</html>
